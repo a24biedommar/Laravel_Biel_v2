@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Http\Resources\CategoryResource;
 use Illuminate\Http\Request;
-
+use App\Http\Resources\TaskResource;
 
 class CategoryController extends Controller
 {
@@ -54,5 +54,12 @@ class CategoryController extends Controller
         }
         $category->delete();
         return response()->json(['message' => 'Categoria eliminada correctament'], 200);
+    }
+
+    //Llistar tasques d'una categoria específica
+    public function tasks(string $id)
+    {
+        $category = Category::findOrFail($id);
+        return TaskResource::collection($category->tasks);
     }
 }
